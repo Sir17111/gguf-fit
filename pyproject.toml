@@ -1,4 +1,4 @@
-[build-system]
+﻿[build-system]
 requires = ["hatchling>=1.21.0"]
 build-backend = "hatchling.build"
 
@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "Zero-download GGUF VRAM/RAM estimator and llama.cpp flag generator via HTTP Range requests."
 readme = "README.md"
 license = { text = "MIT" }
-requires-python = ">=3.9"
+requires-python = ">=3.11"
 authors = [
     { name = "gguf-fit contributors" }
 ]
@@ -52,4 +52,4 @@ testpaths = ["tests"]
 
 [tool.ruff]
 line-length = 100
-target-version = "py39"
+target-version = "py311"
