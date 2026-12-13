@@ -1,4 +1,4 @@
-﻿# gguf-fit
+# gguf-fit
 
 [![CI](https://github.com/Sir17111/gguf-fit/actions/workflows/ci.yml/badge.svg)](https://github.com/Sir17111/gguf-fit/actions/workflows/ci.yml)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
