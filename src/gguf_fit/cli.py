@@ -5,14 +5,13 @@ from __future__ import annotations
 import argparse
 import json
 import sys
-from typing import List, Optional
 
 from rich.console import Console
 from rich.panel import Panel
 from rich.table import Table
 
 from . import __version__
-from .calculator import FitResult, FitStatus, KV_CACHE_BPE, calculate_fit
+from .calculator import KV_CACHE_BPE, FitResult, FitStatus, calculate_fit
 from .hardware import HardwareProfile, detect_hardware
 from .parser import GGUFModelInfo, GGUFParseError, load_gguf_info
 
@@ -108,7 +107,7 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
-def main(argv: Optional[List[str]] = None) -> int:
+def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
 

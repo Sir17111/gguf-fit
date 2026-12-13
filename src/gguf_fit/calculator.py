@@ -5,7 +5,6 @@ from __future__ import annotations
 from dataclasses import dataclass
 from enum import Enum
 from pathlib import Path
-from typing import Dict
 
 from .hardware import HardwareProfile
 from .parser import GGUFModelInfo
@@ -13,7 +12,7 @@ from .parser import GGUFModelInfo
 GIB = 1024.0 ** 3
 
 # Exact bytes per element for llama.cpp KV cache quantization types
-KV_CACHE_BPE: Dict[str, float] = {
+KV_CACHE_BPE: dict[str, float] = {
     "f32": 4.0,
     "f16": 2.0,
     "bf16": 2.0,

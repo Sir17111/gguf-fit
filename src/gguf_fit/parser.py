@@ -10,7 +10,7 @@ import urllib.error
 import urllib.request
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Dict, Optional
+from typing import Any
 
 GGUF_MAGIC = b"GGUF"
 
@@ -29,7 +29,7 @@ GGUF_TYPE_UINT64 = 10
 GGUF_TYPE_INT64 = 11
 GGUF_TYPE_FLOAT64 = 12
 
-SCALAR_FORMATS: Dict[int, tuple[str, int]] = {
+SCALAR_FORMATS: dict[int, tuple[str, int]] = {
     GGUF_TYPE_UINT8: ("<B", 1),
     GGUF_TYPE_INT8: ("<b", 1),
     GGUF_TYPE_UINT16: ("<H", 2),
@@ -44,7 +44,7 @@ SCALAR_FORMATS: Dict[int, tuple[str, int]] = {
 }
 
 # Common llama.cpp general.file_type enum names
-FILE_TYPE_NAMES: Dict[int, str] = {
+FILE_TYPE_NAMES: dict[int, str] = {
     0: "ALL_F32",
     1: "MOSTLY_F16",
     2: "MOSTLY_Q4_0",
@@ -102,7 +102,7 @@ class GGUFModelInfo:
     expert_used_count: int = 0
     split_count: int = 1
     bytes_fetched: int = 0
-    raw_metadata: Dict[str, Any] = field(default_factory=dict)
+    raw_metadata: dict[str, Any] = field(default_factory=dict)
 
     @property
     def is_moe(self) -> bool:
@@ -133,18 +133,18 @@ def is_remote_url(source: str) -> bool:
 class HTTPRangeReader:
     """Seekable, chunk-buffered HTTP Range reader for zero-download remote parsing."""
 
-    def __init__(self, url: str, chunk_size: int = 262144, token: Optional[str] = None, timeout: int = 20):
+    def __init__(self, url: str, chunk_size: int = 262144, token: str | None = None, timeout: int = 20):
         self.url = url
         self.chunk_size = chunk_size
         self.token = token or os.environ.get("HF_TOKEN")
         self.timeout = timeout
         self.pos = 0
-        self.total_size: Optional[int] = None
+        self.total_size: int | None = None
         self.bytes_fetched = 0
         self._buf = b""
         self._buf_start = 0
 
-    def _headers(self, start: int, end: int) -> Dict[str, str]:
+    def _headers(self, start: int, end: int) -> dict[str, str]:
         headers = {
             "Range": f"bytes={start}-{end}",
             "User-Agent": "gguf-fit/0.1.0",
@@ -289,7 +289,7 @@ def parse_gguf_stream(stream: Any, source: str, file_size_bytes: int) -> GGUFMod
     if version not in (2, 3):
         raise GGUFParseError(f"Unsupported GGUF version: {version} (supported: 2, 3)")
 
-    metadata: Dict[str, Any] = {}
+    metadata: dict[str, Any] = {}
     for _ in range(kv_count):
         key = _read_string(stream)
         (val_type,) = struct.unpack("<I", _read_exact(stream, 4))
@@ -349,7 +349,7 @@ def parse_gguf_stream(stream: Any, source: str, file_size_bytes: int) -> GGUFMod
     )
 
 
-def load_gguf_info(source: str, token: Optional[str] = None) -> GGUFModelInfo:
+def load_gguf_info(source: str, token: str | None = None) -> GGUFModelInfo:
     """Load GGUF metadata from either a local path or a remote HTTP/HF URL."""
     if is_remote_url(source):
         url = normalize_url(source)

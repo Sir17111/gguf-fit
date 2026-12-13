@@ -6,7 +6,6 @@ import os
 import platform
 import subprocess
 from dataclasses import dataclass
-from typing import List, Optional
 
 
 @dataclass
@@ -21,7 +20,7 @@ class HardwareProfile:
     os_name: str
     ram_total_gb: float
     ram_available_gb: float
-    gpus: List[GPUInfo]
+    gpus: list[GPUInfo]
     is_unified_memory: bool = False
 
     @property
@@ -49,7 +48,7 @@ class HardwareProfile:
         return f"{len(self.gpus)}x GPUs ({self.total_vram_gb:.1f} GB total VRAM)"
 
 
-def _detect_nvidia_gpus() -> List[GPUInfo]:
+def _detect_nvidia_gpus() -> list[GPUInfo]:
     """Query NVIDIA GPUs via nvidia-smi (works on Linux, Windows, and WSL2)."""
     try:
         out = subprocess.check_output(
@@ -65,7 +64,7 @@ def _detect_nvidia_gpus() -> List[GPUInfo]:
     except (FileNotFoundError, subprocess.SubprocessError, OSError):
         return []
 
-    gpus: List[GPUInfo] = []
+    gpus: list[GPUInfo] = []
     for line in out.strip().splitlines():
         parts = [p.strip() for p in line.split(",")]
         if len(parts) < 3:
@@ -141,7 +140,7 @@ def _detect_ram_gb() -> tuple[float, float]:
                 total_gb = stat.ullTotalPhys / (1024.0 ** 3)
                 avail_gb = stat.ullAvailPhys / (1024.0 ** 3)
                 return round(total_gb, 2), round(avail_gb, 2)
-        except Exception:
+        except (AttributeError, OSError):
             pass
 
     # Fallback via POSIX sysconf if available
@@ -158,8 +157,8 @@ def _detect_ram_gb() -> tuple[float, float]:
 
 
 def detect_hardware(
-    override_vram_gb: Optional[float] = None,
-    override_ram_gb: Optional[float] = None,
+    override_vram_gb: float | None = None,
+    override_ram_gb: float | None = None,
 ) -> HardwareProfile:
     """Detect local hardware or apply user-specified VRAM/RAM overrides."""
     system = platform.system()
